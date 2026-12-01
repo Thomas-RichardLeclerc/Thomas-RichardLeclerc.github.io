@@ -24,6 +24,12 @@
         digest sur Discord. Secrets sortis du dépôt, gestion des sources
         défaillantes, exécution quotidienne automatique.
     </p>
+        <p>
+        Une base SQLite donne au workflow sa mémoire : deux tables reliées par une
+        clé étrangère, et une contrainte d'unicité sur l'URL qui fait que la base
+        refuse d'elle-même un article déjà traité. Le tri se fait avant l'appel au
+        modèle de langage, pour ne pas résumer deux fois le même article.
+    </p>
     <p>
         <a href="https://github.com/Thomas-RichardLeclerc/Veille-ia-n8n">Voir le dépôt</a>
     </p>
@@ -35,7 +41,7 @@
         <li>n8n et automatisation : workflows, filtrage, gestion d'erreurs</li>
         <li>API et HTTP : requêtes, webhooks, clés d'API, variables d'environnement</li>
         <li>Python : en cours</li>
-        <li>SQL et bases de données : à venir</li>
+        <li>SQL et bases de données : requêtes, jointures, agrégations, contraintes d'intégrité</li>
     </ul>
 
     <h2>Parcours</h2>
