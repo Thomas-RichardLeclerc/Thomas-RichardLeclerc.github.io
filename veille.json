@@ -1,0 +1,10 @@
+{
+  "_lisez_moi": "Les trois chiffres de l'accueil et du projet 02. La page lit ce fichier au chargement : c'est le seul endroit a mettre a jour.",
+  "_lus": "SELECT COUNT(*) FROM articles;",
+  "_retenus": "SELECT COUNT(*) FROM articles WHERE date(date_recuperation) = (SELECT MAX(date(date_recuperation)) FROM articles);",
+  "_sources": "SELECT COUNT(*) FROM sources;",
+  "genere_le": "2026-12-03T22:02:42+01:00",
+  "lus": 49,
+  "retenus": 29,
+  "sources": 2
+}

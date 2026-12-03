@@ -1,58 +1,1796 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thomas Richard - Portfolio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thomas Richard-Leclerc — reconversion vers l'intelligence artificielle</title>
+<meta name="description" content="Reconversion vers l'intelligence artificielle. Je cherche un Bachelor en sciences et ingénierie en intelligence artificielle. Projets d'automatisation publiés sur GitHub.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F0EB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141417" media="(prefers-color-scheme: dark)">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23F2F0EB'/><rect x='9' y='9' width='14' height='14' fill='%231B34D8'/></svg>">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Thomas Richard-Leclerc — reconversion vers l'intelligence artificielle">
+<meta property="og:description" content="Je cherche un Bachelor en sciences et ingénierie en intelligence artificielle.">
+<link rel="canonical" href="https://thomas-richardleclerc.github.io/">
+<meta property="og:url" content="https://thomas-richardleclerc.github.io/">
+<meta property="og:image" content="https://thomas-richardleclerc.github.io/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<script>
+/* Avant le premier rendu : le thème choisi, sinon celui du système. */
+try{ var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; }catch(e){}
+document.documentElement.classList.add('js');
+</script>
+
+<style>
+/* ============================================================
+   POLICES — hébergées ici, aucune requête extérieure.
+   ============================================================ */
+@font-face{font-family:"Archivo";font-style:normal;font-weight:400 800;font-display:swap;
+  src:url("polices/archivo.woff2") format("woff2");}
+@font-face{font-family:"Literata";font-style:normal;font-weight:400;font-display:swap;
+  src:url("polices/literata-400.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212;}
+@font-face{font-family:"Literata";font-style:normal;font-weight:400;font-display:swap;
+  src:url("polices/literata-400-ext.woff2") format("woff2");
+  unicode-range:U+0100-024F,U+1E00-1EFF,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Literata";font-style:normal;font-weight:600;font-display:swap;
+  src:url("polices/literata-600.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212;}
+@font-face{font-family:"Literata";font-style:normal;font-weight:600;font-display:swap;
+  src:url("polices/literata-600-ext.woff2") format("woff2");
+  unicode-range:U+0100-024F,U+1E00-1EFF,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Fragment Mono";font-style:normal;font-weight:400;font-display:swap;
+  src:url("polices/mono-400.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212;}
+@font-face{font-family:"Fragment Mono";font-style:normal;font-weight:400;font-display:swap;
+  src:url("polices/mono-400-ext.woff2") format("woff2");
+  unicode-range:U+0100-024F,U+1E00-1EFF,U+2C60-2C7F,U+A720-A7FF;}
+
+/* ============================================================
+   PALETTE — papier, encre, un seul accent.
+   Thème clair par défaut : la page sera regardée en salle éclairée,
+   sur un téléphone, parfois près d'une fenêtre.
+
+   Clair   : encre 15,9:1 · gris 5,4:1 · bleu 7,3:1   sur #F2F0EB
+   Sombre  : encre 15,4:1 · gris 6,4:1 · bleu 6,2:1   sur #141417
+   ============================================================ */
+:root{
+  --papier:  #F2F0EB;
+  --bloc:    #E8E5DD;
+  --encre:   #16161A;
+  --gris:    #63615C;
+  --filet:   #D8D3C9;
+  --accent:  #1B34D8;
+  --accent-pale: rgba(27,52,216,.14);
+  /* Troisieme couleur, reservee aux sources suivies sur la sphere.
+     Bleu contre orange : c'est la paire que les daltonismes rouge-vert
+     conservent le mieux, donc les deux populations restent separables. */
+  --source: #B4530A;
+
+  --titre: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --mono:  "Fragment Mono", ui-monospace, Consolas, monospace;
+
+  --colonne: 34rem;
+  --gouttiere: 1.5rem;
+  --courbe: cubic-bezier(.22,.7,.2,1);
+}
+
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier: #141417;
+    --bloc:   #1D1D21;
+    --encre:  #EDEBE6;
+    --gris:   #9A9892;
+    --filet:  #2C2C31;
+    --accent: #7C8CFF;
+    --accent-pale: rgba(124,140,255,.16);
+    --source: #F0A868;
+  }
+}
+
+:root[data-theme="dark"]{
+  --papier: #141417;
+  --bloc:   #1D1D21;
+  --encre:  #EDEBE6;
+  --gris:   #9A9892;
+  --filet:  #2C2C31;
+  --accent: #7C8CFF;
+  --accent-pale: rgba(124,140,255,.16);
+  --source: #F0A868;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*, *::before, *::after{ box-sizing: border-box; }
+html{ -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body{
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.62;
+  font-optical-sizing: auto;
+  hanging-punctuation: first last;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (min-width: 46rem){ body{ font-size: 1.1875rem; } }
+
+::selection{ background: var(--accent); color: var(--papier); }
+
+code{
+  font-family: var(--mono); font-size: .85em;
+  background: var(--bloc); padding: .1em .3em;
+}
+
+.page{
+  width: min(100% - (var(--gouttiere) * 2), 52rem);
+  margin-inline: auto;
+  padding-block: 0;
+  position: relative;
+}
+
+/* Les rubriques gardent une colonne de lecture étroite, centrée dans
+   cette page large. Leur géométrie est donc identique qu'elles soient
+   en cours d'agrandissement ou posées : plus de saut à l'arrivée. */
+.vue:not(#accueil){
+  max-width: var(--colonne);
+  margin-inline: auto;
+  padding-block: 1.75rem 2.5rem;
+}
+@media (min-width: 46rem){
+  .vue:not(#accueil){ padding-block: 2.25rem 4rem; }
+}
+
+.saut{
+  position: absolute; left: -9999px;
+  background: var(--accent); color: var(--papier);
+  padding: .6rem 1rem; font-family: var(--mono); font-size: .8125rem;
+}
+.saut:focus{ left: 1rem; top: 1rem; z-index: 10; }
+
+/* ============================================================
+   ANIMATIONS — sans JavaScript, tout reste visible.
+   ============================================================ */
+.js .anim{ opacity: 0; transform: translateY(14px); }
+.js .anim.vu{
+  opacity: 1; transform: none;
+  transition: opacity .55s ease var(--retard,0ms),
+              transform .65s var(--courbe) var(--retard,0ms);
+}
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  .js .anim, .js .anim.vu{ opacity:1; transform:none; transition:none; }
+}
+
+/* ============================================================
+   LIENS
+   ============================================================ */
+a{
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+  text-decoration-color: var(--accent-pale);
+  transition: text-decoration-color .18s ease, background-color .18s ease;
+}
+a:hover{ text-decoration-color: var(--accent); background: var(--accent-pale); }
+a:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce){ a{ transition:none; } }
+
+/* ============================================================
+   BARRE DU HAUT — deux liens nus, rien d'autre.
+   Un bouton « haut de page » ne se justifie qu'au-delà de quatre
+   écrans ; une rubrique en fait un ou deux. La navigation entre
+   rubriques passe par les liens de bas de page et par l'accueil,
+   pour que le trajet par la planète reste le geste principal.
+   ============================================================ */
+.chrome{
+  position: sticky; top: 0; z-index: 20;
+  background: var(--papier);
+}
+
+.chrome-in{
+  width: min(100% - (var(--gouttiere) * 2), 52rem);
+  margin-inline: auto;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: 0;   /* l'air passe dans les liens, pour qu'il soit touchable */
+}
+
+.lien-nu{
+  font-family: var(--mono); font-size: .6875rem;
+  text-transform: uppercase; letter-spacing: .11em;
+  color: var(--gris); background: none; border: 0;
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: color .18s ease;
+  /* 11 px de texte font une cible de 13 px de haut : intouchable au
+     pouce. Le remplissage porte la zone a ~42 px sans rien deplacer,
+     la marge negative rend les bords alignes sur la colonne. */
+  padding: .9rem .5rem; margin-inline: -.5rem;
+}
+.lien-nu:hover{ color: var(--encre); background: none; }
+.lien-nu:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+
+html[data-vue="accueil"] .retour-accueil{ visibility: hidden; }
+
+.theme .sombre{ display: inline; }
+.theme .clair{ display: none; }
+:root[data-theme="dark"] .theme .sombre{ display: none; }
+:root[data-theme="dark"] .theme .clair{ display: inline; }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .theme .sombre{ display: none; }
+  :root:not([data-theme="light"]) .theme .clair{ display: inline; }
+}
+html:not(.js) .theme{ display: none; }
+
+/* ============================================================
+   VUES — une rubrique à la fois.
+   Sans JavaScript, la classe « js » est absente de <html> et toutes
+   les vues restent affichées à la suite : le site devient une longue
+   page, entièrement lisible.
+   ============================================================ */
+.js .vue{ display: none; }
+.js .vue.active{ display: block; }
+/* Les vues sont des <section> : on annule la marge générique, sinon
+   elle traverse la page et décale tout de 60 px. */
+.vue{ margin-top: 0; }
+.vue + .vue{ margin-top: 3rem; }
+.js .vue + .vue{ margin-top: 0; }
+
+/* Le routeur place le focus sur le titre pour les lecteurs d'écran ;
+   ce focus programmé ne doit pas dessiner de cadre. */
+[tabindex="-1"]:focus,
+[tabindex="-1"]:focus-visible{ outline: none; }
+
+/* Pendant le plongeon, la rubrique visée devient active tout de suite :
+   elle est donc déjà dans sa mise en page définitive, et on ne fait que
+   l'agrandir. C'est la vue qu'on quitte qui passe par-dessus, hors du
+   flux, le temps de s'effacer. Aucune géométrie ne change à la bascule. */
+/* L'accueil est une couverture : le pied de page vit dans les rubriques. */
+
+.js .vue.couvre{
+  display: block;
+  position: absolute; top: 0; left: 0; right: 0;
+  z-index: 6; pointer-events: none;
+}
+.js #accueil.couvre{ display: grid; }
+.js .vue.anime{ will-change: transform, opacity; }
+
+/* ============================================================
+   ACCUEIL — l'objet d'abord.
+   Un écran, un objet au centre, du texte seulement dans les coins.
+   ============================================================ */
+.sr{
+  position: absolute; width: 1px; height: 1px;
+  margin: -1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+
+.js #accueil.active{
+  min-height: calc(100vh  - var(--hbarre, 2.7rem));
+  min-height: calc(100dvh - var(--hbarre, 2.7rem));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: .5rem;
+  padding: .9rem 0 1rem;
+}
+
+.coin{
+  margin: 0;
+  opacity: var(--voile, 1);      /* s'efface pendant le plongeon */
+  font-family: var(--mono); font-size: .6875rem;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--gris);
+}
+.coin b{ color: var(--encre); font-weight: 400; }
+
+.coin--etat{ text-align: left; }
+.coin--legende{ margin-top: .3rem; max-width: 34rem; }
+.coin--legende .pastille{
+  display: inline-block; width: .44rem; height: .44rem; border-radius: 50%;
+  background: var(--accent); vertical-align: baseline;
+  margin: 0 .1rem 0 .05rem;
+}
+/* La marque des sources : pleine et auréolée, comme sur la sphère.
+   La légende doit montrer ce qu'on voit, pas une autre forme. */
+.coin--legende .pastille--source{
+  background: var(--source);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--source) 26%, transparent);
+  margin-inline: .12rem .08rem;
+}
+.coin--geste{ margin-top: .3rem; }
+.coin--geste .act{ color: var(--accent); }
+
+/* La scène : le canvas occupe toute la place disponible. */
+.scene{ position: relative; display: grid; place-items: center; min-height: 0; }
+
+.scene canvas{
+  display: block;
+  width: 100%; height: 100%;
+  touch-action: pan-y;        /* le doigt tourne, la page défile encore */
+  cursor: grab;
+}
+.scene canvas:active{ cursor: grabbing; }
+
+/* La même navigation en HTML, masquée quand le canvas prend le relais. */
+.js .orbite-liens{
+  position: absolute; width: 1px; height: 1px;
+  margin: -1px; overflow: hidden; clip-path: inset(50%);
+}
+.orbite-liens{ list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.orbite-liens a{
+  display: block; padding: .6rem 0;
+  font-family: var(--titre); font-weight: 600; font-size: 1.125rem;
+  text-decoration: none; color: var(--encre);
+  border-bottom: 1px solid var(--filet);
+}
+/* Au clavier, le lien masqué réapparaît pour qu'on voie où on est. */
+.js .orbite-liens:focus-within{
+  position: static; width: auto; height: auto;
+  margin: 0; overflow: visible; clip-path: none;
+  background: var(--papier); padding: .5rem 0;
+}
+
+/* ============================================================
+   SUITE — passer à la rubrique précédente ou suivante
+   ============================================================ */
+.suite{
+  display: flex; justify-content: space-between; gap: 1rem;
+  margin-top: 3rem; padding-top: 1rem;
+  border-top: 1px solid var(--filet);
+  font-family: var(--mono); font-size: .75rem;
+  text-transform: uppercase; letter-spacing: .1em;
+}
+.suite a{ text-decoration: none; color: var(--gris); }
+.suite a:hover{ color: var(--accent); background: none; }
+.suite .vide{ visibility: hidden; }
+
+/* ============================================================
+   EN-TÊTE
+   ============================================================ */
+.nom{
+  font-family: var(--titre);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 8.4vw, 3rem);
+  line-height: .92;
+  letter-spacing: -.035em;
+  margin: 0 0 .85rem;
+  text-wrap: balance;
+}
+
+.intro{ margin: 0 0 1.75rem; max-width: 30rem; text-wrap: pretty; font-size: 1.1em; }
+
+/* Bandeau d'état : la seule chose qu'un jury doit lire en 3 secondes */
+/* (bloc .etat retiré : les quatre cases n'existent plus) */
+
+/* L'énoncé de la formation visée. Il remplace les quatre petites cases :
+   une fois l'alternance, l'année et la région retirées, il ne restait
+   plus assez dans chacune pour justifier quatre colonnes. */
+.vise{
+  font-family: var(--titre); font-weight: 600;
+  font-size: clamp(1.05rem, 4.3vw, 1.3rem);
+  line-height: 1.24; letter-spacing: -.012em;
+  color: var(--encre);
+  margin: 0 0 1.9rem; padding: .9rem 0 1rem;
+  border-top: 2px solid var(--encre);
+  border-bottom: 1px solid var(--filet);
+}
+
+.tags{ display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+.tags li{
+  font-family: var(--mono); font-size: .6875rem;
+  text-transform: uppercase; letter-spacing: .09em;
+  color: var(--gris); border: 1px solid var(--filet);
+  padding: .3rem .55rem;
+}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+section{ margin-top: 3.75rem; scroll-margin-top: 4rem; }
+@media (min-width: 46rem){ section{ margin-top: 4.5rem; } }
+
+.etiquette{
+  position: relative;
+  scroll-margin-top: 4.5rem;   /* la barre collante ne doit pas masquer le titre */
+  /* Même police et même graisse que le mot touché sur la sphère : on
+     plonge dans un mot, on atterrit sur le même mot. C'est ce qui fait
+     que la transition se lit comme un seul geste. */
+  font-family: var(--titre);
+  font-size: clamp(1.55rem, 6.4vw, 2.4rem);
+  font-weight: 700; line-height: 1.04; letter-spacing: -.022em;
+  text-transform: uppercase;
+  color: var(--encre);
+  margin: 0 0 1.6rem; padding: 0 3.5rem .6rem 0;
+}
+.etiquette::after{
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px; background: var(--filet); transform-origin: left;
+}
+.js .etiquette::after{ transform: scaleX(0); transition: transform .8s var(--courbe); }
+.js section.vu .etiquette::after{ transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce){
+  .js .etiquette::after{ transform:none; transition:none; }
+}
+.etiquette .num{
+  display: block;
+  font-family: var(--mono); font-size: .75rem; font-weight: 400;
+  letter-spacing: .13em; color: var(--accent);
+  font-variant-numeric: tabular-nums; margin: 0 0 .5rem;
+}
+
+.fantome{
+  position: absolute; right: 0; top: -.15rem;
+  font-family: var(--titre); font-weight: 800;
+  font-size: 2.1rem; line-height: 1; letter-spacing: -.05em;
+  color: var(--filet); pointer-events: none;
+}
+.js .fantome{ opacity: 0; transition: opacity .9s ease .25s; }
+.js section.vu .fantome{ opacity: 1; }
+
+p{ margin: 0 0 1.1rem; text-wrap: pretty; }
+p:last-child{ margin-bottom: 0; }
+
+/* ============================================================
+   CE QUE JE CHERCHE
+   ============================================================ */
+.recherche{ margin: 0; display: grid; gap: .85rem; }
+.recherche > div{
+  padding-left: 1rem;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.recherche dt{
+  font-family: var(--mono); font-size: .75rem;
+  text-transform: uppercase; letter-spacing: .1em; color: var(--gris);
+}
+.recherche dd{ margin: 0; }
+
+/* ============================================================
+   PROJETS
+   ============================================================ */
+.projet + .projet{ margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--filet); }
+
+.projet h3{
+  font-family: var(--titre); font-weight: 700;
+  font-size: 1.5rem; line-height: 1.15; letter-spacing: -.02em;
+  margin: 0 0 .8rem;
+}
+
+.chaine{ position: relative; list-style: none; margin: 0 0 1.5rem; padding: 0 0 0 1.5rem; }
+.chaine::before{
+  content:""; position:absolute; left:3px; top:.5rem; bottom:.5rem;
+  width:1px; background: var(--filet); transform-origin: top;
+}
+.js .chaine::before{ transform: scaleY(0); transition: transform .9s var(--courbe); }
+.js .chaine.vu::before{ transform: scaleY(1); }
+
+.chaine li{
+  position: relative;
+  font-family: var(--mono); font-size: .75rem;
+  text-transform: uppercase; letter-spacing: .07em;
+  color: var(--gris); padding-bottom: .5rem;
+}
+.chaine li:last-child{ padding-bottom: 0; }
+.chaine li::before{
+  content:""; position:absolute; left:-1.5rem; top:.42em;
+  width:7px; height:7px; background: var(--accent);
+}
+.js .chaine li{ opacity:.3; transition: opacity .45s ease calc(var(--i,0)*150ms + 250ms); }
+.js .chaine.vu li{ opacity:1; }
+.js .chaine li::before{ background: var(--filet); transition: background .45s ease calc(var(--i,0)*150ms + 250ms); }
+.js .chaine.vu li::before{ background: var(--accent); }
+@media (prefers-reduced-motion: reduce){
+  .js .chaine::before{ transform:none; transition:none; }
+  .js .chaine li{ opacity:1; transition:none; }
+  .js .chaine li::before{ background: var(--accent); transition:none; }
+}
+.chaine .etape{ color: var(--encre); }
+
+/* ============================================================
+   BANDE DE FLUX — dans le projet, pas dans l'en-tête.
+   ============================================================ */
+.flux{ margin: 0 0 1.5rem; padding: 0; }
+.flux canvas{ display:block; width:100%; height:7rem; }
+@media (min-width: 46rem){ .flux canvas{ height:8rem; } }
+
+.flux-etapes{
+  display:flex; justify-content:space-between;
+  font-family: var(--mono); font-size:.625rem;
+  text-transform:uppercase; letter-spacing:.13em;
+  color: var(--gris);
+  border-top:1px solid var(--filet); padding-top:.45rem;
+}
+
+.flux-chiffres{
+  display:flex; flex-wrap:wrap; gap:.15rem 1.1rem; margin:.8rem 0 0;
+  font-family: var(--mono); font-size:.75rem;
+  text-transform:uppercase; letter-spacing:.07em; color: var(--gris);
+}
+.flux-chiffres b{ color: var(--encre); font-weight:400; font-variant-numeric: tabular-nums; }
+
+.flux-note{ font-size:.9375rem; color: var(--gris); margin:.7rem 0 0; }
+
+/* ============================================================
+   ENCADRÉ À ÉQUERRES
+   ============================================================ */
+.limite{
+  position: relative; font-size: 1rem; color: var(--gris);
+  margin: 0 0 1rem; background: var(--bloc); padding: .9rem 1rem;
+}
+.limite::before, .limite::after{ content:""; position:absolute; width:9px; height:9px; }
+.limite::before{ top:-1px; right:-1px; border-top:2px solid var(--accent); border-right:2px solid var(--accent); }
+.limite::after{ bottom:-1px; left:-1px; border-bottom:2px solid var(--accent); border-left:2px solid var(--accent); }
+.limite .tag{
+  font-family: var(--mono); font-size:.6875rem;
+  text-transform:uppercase; letter-spacing:.1em; display:block; margin-bottom:.2rem;
+}
+
+.depot{ font-family: var(--mono); font-size:.8125rem; margin:0; word-break:break-word; }
+
+/* Un chapitre à l'intérieur d'un projet : la base de données fait partie
+   de la veille, ce n'est pas un projet de plus. */
+.sous{ margin: 1.75rem 0 1.5rem; }
+.sous > h4{
+  font-family: var(--mono); font-size:.75rem; font-weight:400;
+  text-transform:uppercase; letter-spacing:.1em; color: var(--gris);
+  margin:0 0 .7rem;
+}
+
+/* Schéma : les traits suivent le thème, les contraintes sont en accent. */
+.schema{ display:block; width:100%; height:auto; margin:0 0 .8rem; }
+.schema .boite{ fill: var(--bloc); stroke: var(--filet); stroke-width:1; }
+.schema .barre{ fill: none; stroke: var(--filet); stroke-width:1; }
+.schema .lien{ fill:none; stroke: var(--accent); stroke-width:1.5; }
+.schema text{ font-family: var(--mono); font-size:11px; fill: var(--gris); }
+.schema .nom{ fill: var(--encre); letter-spacing:.08em; text-transform:uppercase; font-size:10px; }
+.schema .champ{ fill: var(--encre); }
+.schema .regle{ fill: var(--accent); }
+.schema .note{ font-size:9.5px; letter-spacing:.06em; }
+
+/* Les dépôts : un rôle par ligne, c'est le propos du projet. */
+.depots{ list-style:none; margin:0 0 1.2rem; padding:0; }
+.depots li{ padding:.6rem 0; border-top:1px solid var(--filet); }
+.depots li:last-child{ border-bottom:1px solid var(--filet); }
+.depots b{
+  display:block; font-family: var(--mono); font-size:.75rem; font-weight:400;
+  letter-spacing:.04em; color: var(--encre); word-break:break-word;
+}
+.depots span{ color: var(--gris); font-size:.9375rem; }
+/* L'adresse du dépôt, cliquable : le nom en gras au-dessus n'est pas un
+   lien, il faut donc que le lien se voie comme tel. */
+.depots a{
+  display:inline-block; margin-top:.4rem;
+  font-family: var(--mono); font-size:.6875rem;
+  color: var(--accent); word-break: break-all;
+  text-decoration: underline; text-underline-offset: .18em;
+  text-decoration-color: var(--accent-pale);
+}
+.depots a:hover{ text-decoration-color: var(--accent); }
+
+/* ============================================================
+   COMPÉTENCES
+   ============================================================ */
+.tags + .niveau{ margin-top: 2.25rem; }
+.niveau + .niveau{ margin-top: 2rem; }
+.niveau > h3{
+  font-family: var(--mono); font-size:.75rem; font-weight:400;
+  text-transform:uppercase; letter-spacing:.1em; color: var(--gris); margin:0 0 .55rem;
+}
+.niveau ul{ list-style:none; margin:0; padding:0; }
+.niveau li{ position:relative; padding-left:1.2rem; margin-bottom:.28rem; }
+.niveau li::before{
+  content:""; position:absolute; left:0; top:.6em;
+  width:.45rem; height:.45rem; background: var(--accent);
+}
+.niveau li{ margin-bottom:.7rem; }
+.niveau li b{ font-weight:400; color: var(--encre); }
+.niveau li span{ display:block; color: var(--gris); font-size:.9375rem; }
+.niveau--notions li::before{ background: var(--accent); opacity:.4; }
+.niveau--notions li{ color: var(--gris); }
+/* L'apport non technique : un bloc de texte, pas une liste de plus. */
+.niveau--avant p{ color: var(--gris); font-size:.9375rem; margin:0; }
+
+/* ============================================================
+   JOURNAL
+   ============================================================ */
+.journal{ list-style:none; margin:0; padding:0; }
+.journal > li + li{ margin-top:1.4rem; padding-top:1.4rem; border-top:1px solid var(--filet); }
+.journal time{
+  display:block; font-family: var(--mono); font-size:.8125rem;
+  font-variant-numeric: tabular-nums; color: var(--accent); margin-bottom:.28rem;
+}
+.journal p{ margin:0; font-size:1.0625rem; }
+
+@media (min-width: 60rem){
+  .journal > li{ display:grid; grid-template-columns:7rem 1fr; gap:1.5rem; margin-left:-8.5rem; }
+  .journal time{ margin-bottom:0; text-align:right; padding-top:.26rem; }
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact{ font-family: var(--mono); font-size:.875rem; line-height:2; margin:0; display:grid; gap:.1rem; }
+.contact .cle{ color: var(--gris); display:inline-block; min-width:5.5rem; }
+
+/* ============================================================
+   IMPRESSION
+   ============================================================ */
+@media print{
+  /* Sur le papier, le site redevient un dossier : toutes les rubriques
+     a la suite, la sphere en moins. Sans ca, une impression ne sortait
+     que l'accueil, c'est a dire un cercle de points et rien d'autre. */
+  :root{ --papier:#fff; --encre:#000; --gris:#3a3a3a; --filet:#bbb; --bloc:#f4f4f4; --accent:#000; --source:#000; }
+  body{ font-size:10.5pt; }
+
+  .js .vue{ display:block !important; }
+  .js .vue.couvre{ position:static !important; opacity:1 !important; }
+  .js #accueil.couvre{ display:block !important; }
+  .vue:not(#accueil){ max-width:none; padding-block:0 0; }
+  .page{ width:auto; }
+
+  /* L'objet anime et ses legendes n'ont pas de sens imprimes. */
+  /* On enleve l'objet anime, pas son conteneur : le sommaire de
+     secours vit dedans et devient la table des matieres du dossier. */
+  #orbite, .coin--geste, .coin--legende,
+  .chrome, .saut, .suite, .fantome{ display:none !important; }
+  /* En colonne, pour remettre le sommaire sous la ligne d'etat. */
+  #accueil{ display:flex !important; flex-direction:column; }
+  .coin--nom{ order:1 } .coin--etat{ order:2 } .scene{ order:3 }
+  .scene{ display:block !important; min-height:0 !important; height:auto !important; margin:0 !important; }
+  .coin{ position:static !important; }
+  .coin--nom{ font-size:20pt; letter-spacing:.02em; margin:0 0 .35rem; }
+  .coin--etat{ font-size:10pt; margin:0 0 1.1rem; }
+
+  /* Les liens caches de l'accueil redeviennent un sommaire utile. */
+  #orbite-liens{
+    position:static !important; width:auto !important; height:auto !important;
+    clip:auto !important; clip-path:none !important; overflow:visible !important;
+    list-style:none; padding:0; margin:.6rem 0 0;
+    display:flex; flex-wrap:wrap; gap:.2rem .9rem;
+    font-family:var(--mono); font-size:9pt; text-transform:uppercase; letter-spacing:.1em;
+    border-top:1px solid var(--filet); padding-top:.5rem;
+  }
+  #orbite-liens a{ font:inherit; color:#000; text-decoration:none; border:0; }
+  #orbite-liens a::after{ content:none !important; }
+  /* Pas de page de garde vide : la premiere rubrique suit le bandeau. */
+  #cherche{ break-before: auto !important; }
+
+  /* Une rubrique par page, et jamais un titre seul en bas de feuille. */
+  .vue:not(#accueil){ break-before: page; }
+  .etiquette{ break-after: avoid; break-inside: avoid; font-size:17pt; }
+  .projet, .niveau, .sous, .journal > li{ break-inside: avoid; }
+  .schema{ max-width:11cm; }
+
+  .js .anim{ opacity:1 !important; transform:none !important; }
+  .js .etiquette::after, .js .chaine::before{ transform:none !important; }
+  .js .chaine li{ opacity:1 !important; }
+  .js .chaine li::before{ background:#000 !important; }
+  a{ color:#000; background:none; }
+  a[href^="http"]::after,
+  a[href^="mailto"]::after{ content:" (" attr(href) ")"; font-size:8.5pt; word-break:break-all; }
+  .journal > li{ margin-left:0; grid-template-columns:1fr; }
+}</style>
 </head>
+
 <body>
-    <h1>Thomas Richard</h1>
-    <p>Reconversion vers l'IA et la data.</p>
+<a class="saut" href="#contenu">Aller au contenu</a>
 
-    <h2>Objectif</h2>
-    <p>
-        Bachelor 3 IA &amp; Data en alternance, rentrée septembre 2027.
-        Je documente ici chaque compétence acquise et chaque projet réalisé.
+<div class="chrome">
+  <div class="chrome-in">
+    <a class="lien-nu retour-accueil" href="#accueil">← Accueil</a>
+    <button class="lien-nu theme" id="theme" type="button">
+      <span class="sombre">Sombre</span><span class="clair">Clair</span>
+    </button>
+  </div>
+</div>
+
+<div class="page">
+<main id="contenu">
+
+  <!-- ===================== ACCUEIL =====================
+       Presque pas de texte. L'objet central est la navigation :
+       la veille au centre, les cinq rubriques en orbite.
+       La liste ci-dessous est la même navigation en HTML : elle
+       sert au clavier, aux lecteurs d'écran, et quand il n'y a
+       pas de JavaScript. -->
+  <section class="vue" id="accueil" aria-labelledby="t-accueil">
+    <h1 class="sr" id="t-accueil">Thomas Richard-Leclerc — reconversion vers l’intelligence artificielle</h1>
+
+    <p class="coin coin--nom">Thomas Richard‑Leclerc</p>
+
+    <div class="scene">
+      <canvas id="orbite" aria-hidden="true"></canvas>
+      <ul class="orbite-liens" id="orbite-liens">
+        <li><a href="#cherche" data-court="Objectif">Ce que je cherche</a></li>
+        <li><a href="#projets" data-court="Projets">Projets</a></li>
+        <li><a href="#competences" data-court="Compétences">Compétences</a></li>
+        <li><a href="#journal" data-court="Journal">Journal</a></li>
+        <li><a href="#contact" data-court="Contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <p class="coin coin--etat">
+      Je cherche un <b>Bachelor en sciences et ingénierie en intelligence artificielle</b>
     </p>
-
-    <h2>Projets</h2>
-
-    <h3>Veille IA automatisée</h3>
-    <p>
-        Workflow n8n qui lit des flux RSS chaque matin, filtre les articles
-        pertinents, les fait résumer par un modèle de langage et envoie le
-        digest sur Discord. Secrets sortis du dépôt, gestion des sources
-        défaillantes, exécution quotidienne automatique.
+    <p class="coin coin--legende">
+      <b data-cible="lus">49</b> points, un par article gardé en base par ma veille.
+      <span class="pastille"></span> les <b data-cible="retenus">29</b> arrivés le jour du
+      relevé, <span class="pastille pastille--source"></span> les
+      <b data-cible="sources">2</b> sources suivies.
     </p>
+    <p class="coin coin--geste">
+      <span class="act">Tournez la sphère, puis choisissez un mot.</span>
+    </p>
+  </section>
+
+  <!-- ===================== 01 ===================== -->
+  <section class="vue" id="cherche" aria-labelledby="t-cherche">
+    <h2 class="etiquette" id="t-cherche">
+      <span class="num">01</span>Ce que je cherche
+      <span class="fantome" aria-hidden="true">01</span>
+    </h2>
+
+    <p class="vise anim">Bachelor en sciences et ingénierie<br>en intelligence artificielle</p>
+
+    <dl class="recherche anim" style="--retard:80ms">
+      <div><dt>formation visée</dt>
+        <dd>Je souhaite intégrer un Bachelor en sciences et ingénierie en
+        intelligence artificielle, pour me réorienter vers un métier qui m’anime
+        et y acquérir des compétences techniques solides — celles sur lesquelles
+        on bâtit une carrière, pas seulement un premier poste.</dd></div>
+      <div><dt>missions qui m’intéressent</dt>
+        <dd>L’automatisation et les modèles de langage. Comprendre, à plusieurs,
+        comment un système tient debout dans son ensemble plutôt que morceau par
+        morceau.</dd></div>
+      <div><dt>situation actuelle</dt>
+        <dd>Maître d’internat en lycée, en CDI. Bac+3 commerce et bac+3
+        communication / webmarketing.</dd></div>
+      <div><dt>en attendant</dt>
+        <dd>J’apprends en construisant : chaque sujet se termine par un projet,
+        publié et documenté sur GitHub.</dd></div>
+    </dl>
+
+    <nav class="suite" aria-label="Rubrique suivante">
+      <a href="#accueil">← Accueil</a>
+      <a href="#projets">02 Projets →</a>
+    </nav>
+  </section>
+
+  <!-- ===================== 02 ===================== -->
+  <section class="vue" id="projets" aria-labelledby="t-projets">
+    <h2 class="etiquette" id="t-projets">
+      <span class="num">02</span>Projets
+      <span class="fantome" aria-hidden="true">02</span>
+    </h2>
+
+    <article class="projet anim">
+      <h3>Veille IA automatisée</h3>
+      <p>
+        Un workflow n8n de 13 nœuds : il lit les flux, écarte le hors-sujet,
+        dédoublonne en base, fait résumer ce qui reste et envoie sur Discord.
+        Deux déclencheurs cohabitent : un déclencheur programmé à 7 h, et un
+        déclencheur manuel pour lancer la chaîne quand j’en ai besoin. Les
+        limites connues sont écrites dans le README.
+      </p>
+
+      <ol class="chaine">
+        <li style="--i:0"><span class="etape">Flux RSS</span> — collecte</li>
+        <li style="--i:1"><span class="etape">Filtres</span> — écarte le hors-sujet</li>
+        <li style="--i:2"><span class="etape">SQLite</span> — mémorise les liens déjà vus</li>
+        <li style="--i:3"><span class="etape">Gemini</span> — résume ce qui reste</li>
+        <li style="--i:4"><span class="etape">Discord</span> — envoie le digest</li>
+      </ol>
+
+      <p class="flux-chiffres">
+        <span><b data-cible="lus">49</b> articles en base</span>
+        <span><b data-cible="retenus">29</b> ce jour-là</span>
+        <span><b data-cible="sources">2</b> sources</span>
+      </p>
+      <p class="flux-note">
+        Relevé du
+        <time datetime="2026-12-03T22:02">3 décembre à 22:02</time>.
+        C’est cette base que l’accueil met en mouvement : un point par article
+        qu’elle a retenu depuis qu’elle est branchée.
+      </p>
+
+
+      <div class="sous">
+        <h4>La base qui lui sert de mémoire</h4>
+        <svg class="schema" viewBox="0 0 320 284" role="img" aria-labelledby="sch-t sch-d">
+          <title id="sch-t">Deux tables reliées par une clé étrangère</title>
+          <desc id="sch-d">La table des sources porte le nom et l’adresse de chaque flux.
+            La table des articles porte une contrainte d’unicité sur l’URL, une clé
+            étrangère vers la table des sources, et une date de récupération par défaut.</desc>
+
+          <rect class="boite" x="14" y="12" width="186" height="68" />
+          <line class="barre" x1="14" y1="36" x2="200" y2="36" />
+          <text class="nom"   x="24" y="28">sources</text>
+          <text class="champ" x="24" y="55">nom</text>
+          <text class="champ" x="24" y="73">url_flux</text>
+
+          <rect class="boite" x="14" y="150" width="292" height="122" />
+          <line class="barre" x1="14" y1="174" x2="306" y2="174" />
+          <text class="nom"   x="24" y="166">articles</text>
+          <text class="champ" x="24" y="193">titre</text>
+          <text class="champ" x="24" y="213">url</text>
+          <text class="regle" x="296" y="213" text-anchor="end">unique</text>
+          <text class="champ" x="24" y="233">source_id</text>
+          <text class="regle" x="296" y="233" text-anchor="end">clé étrangère</text>
+          <text class="champ" x="24" y="253">date_recuperation</text>
+          <text class="regle" x="296" y="253" text-anchor="end">par défaut</text>
+
+          <path class="lien" d="M 40 150 L 40 115 L 40 80" />
+          <path class="lien" d="M 35 88 L 40 80 L 45 88" />
+          <text class="note regle" x="52" y="118">une source, plusieurs articles</text>
+        </svg>
         <p>
-        Une base SQLite donne au workflow sa mémoire : deux tables reliées par une
-        clé étrangère, et une contrainte d'unicité sur l'URL qui fait que la base
-        refuse d'elle-même un article déjà traité. Le tri se fait avant l'appel au
-        modèle de langage, pour ne pas résumer deux fois le même article.
-    </p>
-    <p>
-        <a href="https://github.com/Thomas-RichardLeclerc/Veille-ia-n8n">Voir le dépôt</a>
-    </p>
+          L’unicité de l’URL est ce qui empêche un article de revenir deux fois :
+          la base refuse l’insertion, le workflow passe au suivant. <b>49 articles
+          en base, 49 adresses distinctes</b> — et un second passage lancé dans la
+          foulée n’insère rien du tout, tout étant déjà connu.
+        </p>
+      </div>
 
-    <h2>Compétences</h2>
-    <ul>
-        <li>Git &amp; GitHub : workflow complet, branches, pull requests</li>
-        <li>Agents de code : Claude Code, fichiers CLAUDE.md de contexte</li>
-        <li>n8n et automatisation : workflows, filtrage, gestion d'erreurs</li>
-        <li>API et HTTP : requêtes, webhooks, clés d'API, variables d'environnement</li>
-        <li>Python : en cours</li>
-        <li>SQL et bases de données : requêtes, jointures, agrégations, contraintes d'intégrité</li>
+      <p class="limite">
+        <span class="tag">prochaine itération</span>
+        Le dédoublonnage compare les URL : deux sites qui reprennent la même
+        dépêche sous deux liens passent donc tous les deux. L’étape suivante
+        est de comparer les titres plutôt que les adresses.
+      </p>
+      <p class="depot"><a href="https://github.com/Thomas-RichardLeclerc/Veille-ia-n8n">github.com/Thomas-RichardLeclerc/Veille-ia-n8n</a></p>
+    </article>
+
+    <article class="projet anim">
+      <h3>Mes dépôts GitHub</h3>
+      <p>
+        Trois dépôts publics, un rôle chacun, qui forment un seul ensemble : le
+        code d’un côté, la présentation de l’autre, et rien n’est écrit à deux
+        endroits. C’est mon CV technique autant que mon portfolio.
+      </p>
+
+      <ul class="depots">
+        <li><b>Veille-ia-n8n</b>
+          <span>Le projet : workflow exporté, schéma de la base, README, consignes
+          de contexte.</span>
+          <a href="https://github.com/Thomas-RichardLeclerc/Veille-ia-n8n">github.com/Thomas-RichardLeclerc/Veille-ia-n8n</a></li>
+        <li><b>Thomas-RichardLeclerc.github.io</b>
+          <span>Ce site. Publié automatiquement par GitHub Pages à chaque modification de <code>main</code>.</span>
+          <a href="https://github.com/Thomas-RichardLeclerc/Thomas-RichardLeclerc.github.io">github.com/Thomas-RichardLeclerc/Thomas-RichardLeclerc.github.io</a></li>
+        <li><b>Thomas-RichardLeclerc</b>
+          <span>Le dépôt de profil : l’accroche et le tableau de suivi qui s’affichent
+          en haut de mon compte.</span>
+          <a href="https://github.com/Thomas-RichardLeclerc">github.com/Thomas-RichardLeclerc</a></li>
+      </ul>
+
+      <p class="limite">
+        <span class="tag">méthode</span>
+        Le cycle complet pour chaque sujet : une issue, une branche, une pull request
+        qui ferme l’issue, la fusion, puis le nettoyage des références. C’est ainsi
+        que les versions v0.1 à v0.3 ont été publiées — l’historique du dépôt le
+        montre.
+      </p>
+      <p class="depot"><a href="https://github.com/Thomas-RichardLeclerc">github.com/Thomas-RichardLeclerc</a></p>
+    </article>
+
+    <nav class="suite" aria-label="Rubriques voisines">
+      <a href="#cherche">← 01 Ce que je cherche</a>
+      <a href="#competences">03 Compétences →</a>
+    </nav>
+  </section>
+
+  <!-- ===================== 03 ===================== -->
+  <section class="vue" id="competences" aria-labelledby="t-competences">
+    <h2 class="etiquette" id="t-competences">
+      <span class="num">03</span>Compétences
+      <span class="fantome" aria-hidden="true">03</span>
+    </h2>
+
+    <ul class="tags anim">
+      <li>n8n</li><li>SQL / SQLite</li><li>Git &amp; GitHub</li>
+      <li>API / HTTP</li><li>Claude Code</li><li>Python — notions</li>
     </ul>
 
-    <h2>Parcours</h2>
-    <p>
-        Bac+3 Commerce et Bac+3 Communication / webmarketing.
-        Actuellement surveillant en internat, en reconversion vers les métiers de la data.
+    <div class="niveau anim" style="--retard:80ms">
+      <h3>Opérationnel, avec un dépôt public à l’appui</h3>
+      <ul>
+        <li><b>Git et GitHub</b>
+          <span>Issue, branche, pull request « Closes #n », fusion, nettoyage des
+          références. Le portfolio se publie tout seul à chaque modification de
+          <code>main</code>. Un rôle par dépôt,
+          <code>.gitignore</code> tenu : le schéma de la base est versionné, la base
+          elle-même ne l’est pas.</span></li>
+        <li><b>Automatisation avec n8n</b>
+          <span>13 nœuds : un déclencheur horaire, un déclencheur manuel, et une alerte
+          sur Discord si un flux ne répond pas. La liste des flux circule comme une donnée
+          dans la chaîne plutôt qu’un nœud par source, pour pouvoir la déplacer en base
+          plus tard.</span></li>
+        <li><b>API et HTTP</b>
+          <span>Clé d’API Gemini créée dans Google AI Studio et appelée depuis le
+          workflow. Webhook Discord envoyé en requête HTTP plutôt qu’avec le nœud tout
+          fait, pour garder la main sur le corps du message. Secrets en variables
+          d’environnement, hors du dépôt.</span></li>
+        <li><b>SQL et SQLite</b>
+          <span>Schéma conçu à la main : contrainte d’unicité sur l’URL, clé étrangère
+          vers la table des sources, horodatage par défaut. <code>SELECT</code>,
+          <code>WHERE</code>, <code>JOIN</code>, <code>GROUP BY</code>,
+          <code>HAVING</code>.</span></li>
+        <li><b>Claude Code et fichiers <code>CLAUDE.md</code></b>
+          <span>Le contexte d’un projet écrit une fois à sa racine. Consignes au niveau
+          du projet et au niveau global, et précédence du fichier local vérifiée par un
+          test plutôt que supposée.</span></li>
+      </ul>
+    </div>
+
+    <div class="niveau niveau--notions anim" style="--retard:150ms">
+      <h3>En cours</h3>
+      <ul>
+        <li><b>Python</b>
+          <span>Les bases du langage, pas encore de projet publié.</span></li>
+      </ul>
+    </div>
+
+    <div class="niveau niveau--avant anim" style="--retard:220ms">
+      <h3>Ce que j’apporte en plus du technique</h3>
+      <p>
+        <b>Sept ans en entreprise</b>, et toutes mes années d’études faites en
+        alternance, du BTS au bac+3. Je connais le rythme école&nbsp;/&nbsp;entreprise
+        et l’autonomie qu’il demande. J’ai l’habitude des règles de gestion, des
+        chiffres qu’il faut savoir justifier, et des interlocuteurs qui ne sont pas
+        techniques. Le détail du parcours est dans mon
+        <a href="cv.pdf" target="_blank" rel="noopener">CV</a>.
+      </p>
+    </div>
+
+    <nav class="suite" aria-label="Rubriques voisines">
+      <a href="#projets">← 02 Projets</a>
+      <a href="#journal">04 Journal →</a>
+    </nav>
+  </section>
+
+  <!-- ===================== 04 ===================== -->
+  <section class="vue" id="journal" aria-labelledby="t-journal">
+    <h2 class="etiquette" id="t-journal">
+      <span class="num">04</span>Journal
+      <span class="fantome" aria-hidden="true">04</span>
+    </h2>
+
+    <!-- Du plus ancien au plus récent : on lit la progression en
+         descendant, et la dernière entrée est l'état actuel. -->
+    <ol class="journal">
+      <li class="anim">
+        <time datetime="2026-10-14">14 octobre 2026</time>
+        <p>Premier dépôt publié sur GitHub. Le projet est versionné, chaque
+           étape est tracée, et le code est consultable.</p>
+      </li>
+      <li class="anim">
+        <time datetime="2026-10-19">19 octobre 2026</time>
+        <p>Mise en place de fichiers <code>CLAUDE.md</code> : le contexte d’un
+           projet écrit une fois, à sa racine. J’ajuste les consignes au niveau
+           du projet et au niveau global pour cadrer ce que l’assistant produit.</p>
+      </li>
+      <li class="anim">
+        <time datetime="2026-10-31">31 octobre 2026</time>
+        <p>Le workflow n8n tourne de bout en bout : 13 nœuds, de la lecture des
+           flux à l’envoi du résumé sur Discord, sans intervention entre les deux.</p>
+      </li>
+      <li class="anim">
+        <time datetime="2026-11-30">30 novembre 2026</time>
+        <p>Conception du schéma de la base : tables, clés, relations. Premières
+           requêtes avec jointures et agrégations pour interroger ce que la
+           veille a collecté.</p>
+      </li>
+      <li class="anim">
+        <time datetime="2026-12-01">1<sup>er</sup> décembre 2026</time>
+        <p>La base SQLite est branchée sur la veille. Collecte, dédoublonnage,
+           résumé et envoi : la chaîne va d’un bout à l’autre.</p>
+      </li>
+    </ol>
+
+    <nav class="suite" aria-label="Rubriques voisines">
+      <a href="#competences">← 03 Compétences</a>
+      <a href="#contact">05 Contact →</a>
+    </nav>
+  </section>
+
+  <!-- ===================== 05 ===================== -->
+  <section class="vue" id="contact" aria-labelledby="t-contact">
+    <h2 class="etiquette" id="t-contact">
+      <span class="num">05</span>Contact
+      <span class="fantome" aria-hidden="true">05</span>
+    </h2>
+
+    <p class="contact anim">
+      <span><span class="cle">e-mail</span> <a href="mailto:thomas.richardleclerc1@gmail.com">thomas.richardleclerc1@gmail.com</a></span>
+      <span><span class="cle">github</span> <a href="https://github.com/Thomas-RichardLeclerc">Thomas-RichardLeclerc</a></span>
+      <span><span class="cle">cv</span> <a href="cv.pdf" target="_blank" rel="noopener">cv.pdf</a></span>
     </p>
 
-    <h2>Contact</h2>
-    <p>
-        <a href="https://github.com/Thomas-RichardLeclerc">GitHub</a>
-    </p>
+    <nav class="suite" aria-label="Rubriques voisines">
+      <a href="#journal">← 04 Journal</a>
+      <a href="#accueil">Accueil →</a>
+    </nav>
+  </section>
+
+</main>
+
+</div>
+
+<script>
+/* ============================================================
+   1. BASCULE CLAIR / SOMBRE
+   ============================================================ */
+(() => {
+  'use strict';
+  const btn = document.getElementById('theme');
+  if (!btn) return;
+  const sombreActif = () => {
+    const t = document.documentElement.dataset.theme;
+    return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  };
+  const etiquette = () => btn.setAttribute('aria-label',
+    sombreActif() ? 'Passer en thème clair' : 'Passer en thème sombre');
+  etiquette();
+  btn.addEventListener('click', () => {
+    const vers = sombreActif() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = vers;
+    try{ localStorage.setItem('theme', vers); }catch(e){}
+    etiquette();
+    document.dispatchEvent(new CustomEvent('theme'));
+  });
+})();
+
+/* ============================================================
+   2. HAUTEUR RÉELLE DE LA BARRE
+   L'accueil doit occuper exactement ce qu'il reste sous elle.
+   Une valeur en rem écrite à la main se trompe dès que la police
+   ou la densité changent : on la mesure.
+   ============================================================ */
+(() => {
+  'use strict';
+  const barre = document.querySelector('.chrome');
+  if (!barre) return;
+  const maj = () => document.documentElement.style.setProperty(
+    '--hbarre', Math.round(barre.getBoundingClientRect().height) + 'px');
+  maj();
+  window.addEventListener('resize', maj);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(maj);
+})();
+
+/* ============================================================
+   2. ROUTAGE PAR RUBRIQUE
+   Une seule vue affichée à la fois, choisie par l'adresse.
+   #projets ouvre directement les projets : l'adresse est
+   partageable et les boutons précédent / suivant du navigateur
+   fonctionnent.
+   Sans JavaScript, rien de tout ceci ne s'exécute et les vues
+   restent toutes affichées à la suite.
+   ============================================================ */
+(() => {
+  'use strict';
+  const vues  = [...document.querySelectorAll('.vue')];
+  const liens = [];   // plus de barre de rubriques : la planète les porte
+  if (!vues.length) return;
+  const ids = vues.map(v => v.id);
+
+  function montrer(id){
+    if (ids.indexOf(id) === -1) id = ids[0];
+
+    vues.forEach(v => v.classList.toggle('active', v.id === id));
+    vues.forEach(v => {
+      if (v.id === id){
+        v.classList.remove('couvre', 'anime');
+        v.style.transform = ''; v.style.opacity = ''; v.style.transformOrigin = '';
+    v.style.clipPath = '';
+      }
+    });
+    document.documentElement.dataset.vue = id;
+    liens.forEach(a => {
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+
+    window.scrollTo(0, 0);
+
+    /* Le lecteur d'écran doit savoir qu'on a changé de rubrique :
+       on place le focus sur son titre. */
+    const vue = document.getElementById(id);
+    const titre = vue.querySelector('h1, h2');
+    if (titre){
+      titre.setAttribute('tabindex', '-1');
+      titre.focus({ preventScroll: true });
+    }
+
+    document.dispatchEvent(new CustomEvent('vue', { detail: { id } }));
+  }
+
+  const depuisAdresse = () => montrer(decodeURIComponent(location.hash.slice(1)) || ids[0]);
+  window.addEventListener('hashchange', depuisAdresse);
+  depuisAdresse();
+})();
+
+/* ============================================================
+   3. APPARITIONS AU DÉFILEMENT
+   ============================================================ */
+(() => {
+  'use strict';
+  const cibles = document.querySelectorAll('.anim, section, .chaine');
+  if (!cibles.length) return;
+  if (!('IntersectionObserver' in window)){
+    cibles.forEach(el => el.classList.add('vu'));
+    return;
+  }
+  const obs = new IntersectionObserver((entrees, o) => {
+    for (const e of entrees){
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('vu');
+      o.unobserve(e.target);
+    }
+  }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  cibles.forEach(el => obs.observe(el));
+})();
+
+/* ============================================================
+   4. RETOUR EN HAUT
+   ============================================================ */
+(() => {
+  'use strict';
+  const retour = document.getElementById('retour');
+  if (!retour) return;
+  let enAttente = false;
+  const maj = () => {
+    enAttente = false;
+    retour.classList.toggle('vu', window.scrollY > 520);
+  };
+  window.addEventListener('scroll', () => {
+    if (!enAttente){ enAttente = true; requestAnimationFrame(maj); }
+  }, { passive: true });
+  document.addEventListener('vue', maj);
+  retour.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  maj();
+})();
+
+/* ============================================================
+   5. L'ORBITE — l'objet central de l'accueil.
+   Au centre, la veille : un point par article collecté ce matin,
+   bleu s'il a été retenu, gris s'il a été écarté par les filtres.
+   Autour, les cinq rubriques du site, posées sur un anneau incliné.
+   On fait tourner l'ensemble au doigt, on touche un mot pour y aller.
+   Tout est en canvas 2D : de la trigonométrie, pas de bibliothèque 3D.
+   ============================================================ */
+(() => {
+  'use strict';
+  const scene = document.querySelector('.scene');
+  const cvs   = document.getElementById('orbite');
+  const liste = document.getElementById('orbite-liens');
+  if (!scene || !cvs || !cvs.getContext || !liste) return;
+  const ctx = cvs.getContext('2d');
+  const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const RUBRIQUES = [...liste.querySelectorAll('a')].map(a => ({
+    texte: (a.dataset.court || a.textContent).trim().toUpperCase(),
+    href:  a.getAttribute('href')
+  }));
+
+  /* Une couleur CSS devient trois nombres, pour pouvoir la mélanger. */
+  function versRVB(c){
+    c = (c || '').trim();
+    if (c[0] === '#'){
+      if (c.length === 4) c = '#' + c[1]+c[1] + c[2]+c[2] + c[3]+c[3];
+      return [parseInt(c.slice(1,3),16), parseInt(c.slice(3,5),16), parseInt(c.slice(5,7),16)];
+    }
+    const m = c.match(/-?\d+(\.\d+)?/g);
+    return m ? [ +m[0], +m[1], +m[2] ] : [100,100,100];
+  }
+  const melange = (a, b, t) =>
+    'rgb(' + Math.round(a[0]+(b[0]-a[0])*t) + ','
+           + Math.round(a[1]+(b[1]-a[1])*t) + ','
+           + Math.round(a[2]+(b[2]-a[2])*t) + ')';
+
+  let COUL = {};
+  function relireCouleurs(){
+    const st = getComputedStyle(document.documentElement);
+    COUL = {
+      accent: st.getPropertyValue('--accent').trim() || '#1B34D8',
+      gris:   st.getPropertyValue('--gris').trim()   || '#63615C',
+      encre:  st.getPropertyValue('--encre').trim()  || '#16161A',
+      papier: st.getPropertyValue('--papier').trim() || '#F2F0EB',
+      source: st.getPropertyValue('--source').trim()  || '#B4530A'
+    };
+    COUL.rvbGris   = versRVB(COUL.gris);
+    COUL.rvbEncre  = versRVB(COUL.encre);
+    COUL.rvbAccent = versRVB(COUL.accent);
+    COUL.rvbPapier = versRVB(COUL.papier);
+  }
+  relireCouleurs();
+
+  /* Les trois compteurs sont lus dans la page : ce sont eux qui font foi.
+     Le dessin en découle, donc le nombre de marques à l'écran est
+     toujours exactement celui qui est annoncé en toutes lettres. */
+  const data = { lus: 49, retenus: 29, sources: 2 };
+  for (const cle of ['lus', 'retenus', 'sources']){
+    const el = document.querySelector('[data-cible="' + cle + '"]');
+    const v = el ? parseInt(el.textContent, 10) : NaN;
+    if (Number.isFinite(v) && v >= 0) data[cle] = v;
+  }
+
+  let W = 0, H = 0, Rs = 0, base = 0, pts = [], anneaux = [];
+
+  /* ctx.letterSpacing n'existe pas partout : on s'en sert si on l'a. */
+  const approcheOK = 'letterSpacing' in ctx;
+
+  /* Le plongeon : on entre dans la bille d'une rubrique, ou on en ressort. */
+  const ZOOM = { actif:false, i:-1, t:0, sens:1, cible:null, el:null };
+  const DUREE_ENTREE = 1.35, DUREE_SORTIE = 1.0, ECHELLE = 55;
+  const adouci = x => x*x*x*(x*(x*6 - 15) + 10);   // pour les fondus
+  /* Pour l'échelle, une courbe moins plate aux extrémités : combinée à
+     la progression géométrique, elle donne une vitesse d'approche
+     perçue presque constante, sans temps mort au départ. */
+  const adouciZoom = x => x * x * (3 - 2 * x);
+
+
+  function taille(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = scene.getBoundingClientRect();
+    W = Math.max(1, Math.round(r.width));
+    H = Math.max(1, Math.round(r.height));
+    cvs.width  = Math.round(W * dpr);
+    cvs.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    /* Le rayon est borné par le mot le plus long — aucun titre ne doit
+       sortir du cadre — et par la hauteur disponible. */
+    base = Math.max(11, Math.min(17, W * 0.044));
+    ctx.font = '700 ' + base + 'px Archivo, "Archivo", system-ui, sans-serif';
+    let plusLong = 0;
+    for (const r2 of RUBRIQUES) plusLong = Math.max(plusLong, ctx.measureText(r2.texte).width);
+    Rs = Math.max(60, Math.min(W / 2 - plusLong / 2 - 10, H * 0.40));
+  }
+
+  /* Le nuage : un point par article, réparti sur la sphère par la
+     suite de Fibonacci, dont l'angle d'or évite les paquets aux pôles. */
+  function semer(){
+    /* Un point par article lu. Au-delà de 300 la sphère devient illisible :
+       on plafonne, et les points bleus sont alors ramenes au meme rapport. */
+    const n = Math.max(1, Math.min(data.lus, 300));
+    const nRet = Math.min(n, data.lus > 300
+      ? Math.round(n * (data.retenus / data.lus))
+      : Math.min(data.retenus, n));
+    const or = Math.PI * (3 - Math.sqrt(5));
+    /* Graine fixe : la sphere est identique a chaque visite. */
+    let gr = 1103515245;
+    const alea = () => (gr = (gr * 16807) % 2147483647) / 2147483647;
+    pts = [];
+    for (let i = 0; i < n; i++){
+      const y = n > 1 ? 1 - (i / (n - 1)) * 2 : 0;
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const a = i * or;
+      /* Un point reste un article, mais pas deux de la meme taille ni du
+         meme eclat. Le nombre de marques ne bouge pas d'une unite : on
+         ajoute de la matiere a l'oeil, pas des points a l'inventaire. */
+      pts.push({ x: Math.cos(a) * r, y, z: Math.sin(a) * r, retenu: false,
+                 g: 0.62 + alea() * 0.82, e: 0.70 + alea() * 0.45 });
+    }
+    /* Lesquels sont bleus : un tirage au sort, pas un pas regulier.
+       Un point sur quatre pris dans l'ordre tombe toujours au meme
+       endroit de la spirale de Fibonacci et dessine un bras visible ;
+       l'oeil y lit un motif au lieu d'y lire une proportion. Le tirage
+       est a graine fixe, donc la sphere est la meme a chaque visite. */
+    const ordre = pts.map((_, i) => i);
+    for (let i = n - 1; i > 0; i--){
+      const j = Math.floor(alea() * (i + 1));
+      const t2 = ordre[i]; ordre[i] = ordre[j]; ordre[j] = t2;
+    }
+    for (let k = 0; k < nRet; k++) pts[ordre[k]].retenu = true;
+    semerSources();
+  }
+
+  /* Les sources : un anneau chacune. Positions tirées au sort, mais avec
+     un écart minimum imposé, sinon deux anneaux se superposent et on ne
+     peut plus les compter. Hors des pôles et hors de la bande de
+     l'équateur, qui est déjà occupée par les billes des rubriques. */
+  function semerSources(){
+    let g = 20261202; const al = () => (g = (g * 16807) % 2147483647) / 2147483647;
+    const m = Math.max(0, Math.min(data.sources, 48));
+    anneaux = [];
+    let garde = 0;
+    while (anneaux.length < m && garde++ < 6000){
+      const y = (al() * 2 - 1) * 0.88;
+      if (Math.abs(y) < 0.2) continue;                  // on laisse l'équateur libre
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const a = al() * 6.283185;
+      const c = { x: Math.cos(a) * r, y, z: Math.sin(a) * r,
+                  ph: al() * 6.283185, vit: 0.55 + al() * 0.75 };
+      const ecart = anneaux.length < m / 2 ? 0.62 : 0.42;
+      if (anneaux.every(o => (o.x-c.x)**2 + (o.y-c.y)**2 + (o.z-c.z)**2 > ecart*ecart))
+        anneaux.push(c);
+    }
+  }
+
+  /* Poussière du plongeon : positions fixes, tirées une fois. */
+  const POUSSIERE = (() => {
+    let g = 7; const al = () => (g = (g * 16807) % 2147483647) / 2147483647;
+    return Array.from({ length: 90 }, () => ({
+      a: al() * 6.283185, r: 0.06 + al() * 0.95, t: 0.4 + al() * 0.6
+    }));
+  })();
+
+  const INCL = -0.58;
+  let ay = 0, vy = 2.6;
+  /* Horloge du scintillement. Elle avance avec l'animation, donc elle
+     s'arrete avec elle : onglet en arriere plan ou mouvement reduit. */
+  let horloge = 0;
+  /* Dérive au repos : assez lente pour lire les mots, assez vive
+     pour qu'on voie tout de suite que l'objet est vivant. */
+  const LIBRE = 0.27;
+
+  let boites = [];
+  let survol = -1;
+
+  const geste = { actif: false, x: 0, bouge: 0, id: null };
+
+  cvs.addEventListener('pointerdown', e => {
+    if (ZOOM.actif) return;
+    geste.actif = true; geste.bouge = 0; geste.x = e.clientX; geste.id = e.pointerId;
+    vy = 0;
+    cvs.setPointerCapture(e.pointerId);
+  });
+
+  cvs.addEventListener('pointermove', e => {
+    if (ZOOM.actif) return;
+    const r = cvs.getBoundingClientRect();
+    const mx = e.clientX - r.left, my = e.clientY - r.top;
+    if (geste.actif){
+      const dx = e.clientX - geste.x;
+      geste.x = e.clientX;
+      geste.bouge += Math.abs(dx);
+      /* L'angle vu à l'écran vaut θ − ay : pour que l'avant parte
+         à droite quand le doigt va à droite, ay doit croître. */
+      ay += dx * 0.007;
+      vy = dx * 0.30;
+      return;
+    }
+    survol = trouver(mx, my);
+    cvs.style.cursor = survol >= 0 ? 'pointer' : 'grab';
+  });
+
+  function trouver(mx, my){
+    for (let i = boites.length - 1; i >= 0; i--){
+      const b = boites[i];
+      if (b.devant && mx >= b.x0 && mx <= b.x1 && my >= b.y0 && my <= b.y1) return b.i;
+    }
+    return -1;
+  }
+
+  function relacher(e){
+    if (!geste.actif) return;
+    geste.actif = false;
+    const r = cvs.getBoundingClientRect();
+    if (geste.bouge < 8){
+      const i = trouver(e.clientX - r.left, e.clientY - r.top);
+      if (i >= 0) plonger(i);
+    }
+  }
+  cvs.addEventListener('pointerup', relacher);
+  cvs.addEventListener('pointercancel', () => { geste.actif = false; });
+  cvs.addEventListener('pointerleave', () => { survol = -1; });
+
+  const ECH_TEXTE = 0.05;        // taille de départ de la rubrique
+
+  function vueDe(i){
+    return document.getElementById(RUBRIQUES[i].href.slice(1));
+  }
+
+  function plonger(i){
+    if (ZOOM.actif) return;
+    if (reduit){ location.hash = RUBRIQUES[i].href.slice(1); return; }
+    const v = vueDe(i), acc = document.getElementById('accueil');
+    if (!v || !acc) return;
+
+    ZOOM.actif = true; ZOOM.i = i; ZOOM.t = 0; ZOOM.sens = 1;
+    ZOOM.el = v;
+    vy = 0;
+
+    /* La rubrique prend sa place définitive immédiatement ; l'accueil
+       sort du flux et la recouvre pendant qu'on y plonge. */
+    document.documentElement.dataset.vue = v.id;
+    v.classList.add('active', 'anime');
+    v.style.opacity = '0';
+    acc.classList.add('couvre');
+    window.scrollTo(0, 0);
+  }
+
+  /* La rubrique grandit depuis le centre de la planète, au même rythme
+     géométrique que le zoom du canvas : les deux mouvements n'en font
+     qu'un, et la page est déjà là quand l'animation se termine. */
+  function piloterVue(ex, ey){
+    const v = ZOOM.el;
+    if (!v) return;
+    const page = document.querySelector('.page');
+    if (!page) return;
+    const pr = page.getBoundingClientRect();
+    const cr = cvs.getBoundingClientRect();
+    const z = Math.max(0, Math.min(1, ZOOM.t));
+    const ez = adouciZoom(z);
+
+    /* L'origine de l'agrandissement est le centre de la planète, exprimé
+       dans le repère de la vue. offsetLeft et offsetTop sont des valeurs
+       de mise en page : elles ne subissent pas la transformation en cours. */
+    const ox = cr.left - pr.left + ex - v.offsetLeft;
+    const oy = cr.top  - pr.top  + ey - v.offsetTop;
+    const ech = Math.pow(ECH_TEXTE, 1 - ez);
+
+    v.style.transformOrigin = ox + 'px ' + oy + 'px';
+    v.style.transform = 'scale(' + ech.toFixed(4) + ')';
+
+    /* La rubrique est découpée par un disque centré sur la planète : elle
+       n'existe qu'à l'intérieur, donc elle ne peut plus déborder de
+       l'animation. Le disque a d'abord très exactement le rayon de la
+       bille à l'écran ; il ne s'ouvre jusqu'à la page entière qu'au
+       rythme où la planète s'efface, c'est à dire quand il n'y a plus
+       de bord visible dont on puisse dépasser. */
+    const alphaPlanete = Math.max(0, Math.min(1, 1 - (z - 0.40) / 0.58));
+    /* Tant que la planète garde un bord net — au dessus d'un tiers
+       d'opacité — la découpe colle très exactement à ce bord : il n'y a
+       rien à voir en dehors. Elle ne s'élargit qu'ensuite, quand le bord
+       lui même a disparu et qu'il n'y a donc plus de débordement possible. */
+    const ouverture = Math.pow(Math.max(0, (1 - alphaPlanete) - 0.72) / 0.28, 2.2);
+    const rBille = (ZOOM.rayon || 8) * Math.pow(ECHELLE, ez);
+    const loin = Math.hypot(pr.width, window.innerHeight) * 1.25;
+    const rEcran = rBille + (loin - rBille) * ouverture;
+
+    if (ouverture > 0.999){
+      v.style.clipPath = '';
+    } else {
+      /* La découpe s'applique avant la transformation : on convertit le
+         rayon voulu à l'écran en rayon dans le repère de la vue. */
+      const rLocal = rEcran / Math.max(ech, 1e-4);
+      v.style.clipPath = 'circle(' + rLocal.toFixed(0) + 'px at '
+                       + ox.toFixed(0) + 'px ' + oy.toFixed(0) + 'px)';
+    }
+
+    /* Le texte peut donc monter plus tôt : découpé par la planète, il
+       se lit comme son contenu, et non comme une page posée par dessus. */
+    v.style.opacity = Math.max(0, Math.min(1, (z - 0.34) / 0.44)).toFixed(3);
+  }
+
+  function nettoyer(v){
+    if (!v) return;
+    v.classList.remove('anime');
+    v.style.transform = ''; v.style.opacity = ''; v.style.transformOrigin = '';
+  }
+
+  function pas(dt){
+    horloge += dt;
+    if (ZOOM.actif){
+      ZOOM.t += dt / (ZOOM.sens > 0 ? DUREE_ENTREE : DUREE_SORTIE) * ZOOM.sens;
+      const acc = document.getElementById('accueil');
+      if (acc){
+        const z = Math.max(0, Math.min(1, ZOOM.t));
+        acc.style.setProperty('--voile', Math.max(0, 1 - adouci(z) * 2.2).toFixed(3));
+        /* La planète s'efface pendant qu'elle grandit : c'est un fondu
+           croisé avec la rubrique, pas un empilement. */
+        acc.style.opacity = Math.max(0, Math.min(1, 1 - (z - 0.40) / 0.58)).toFixed(3);
+      }
+      if (ZOOM.sens > 0 && ZOOM.t >= 1){
+        ZOOM.t = 1; ZOOM.actif = false;
+        nettoyer(ZOOM.el);
+        if (acc){ acc.classList.remove('couvre', 'active'); acc.style.opacity = ''; }
+        /* La page est déjà en place : le routeur ne fait que mettre
+           l'adresse à jour, rien ne bouge à l'écran. */
+        location.hash = RUBRIQUES[ZOOM.i].href.slice(1);
+      } else if (ZOOM.sens < 0 && ZOOM.t <= 0){
+        ZOOM.t = 0; ZOOM.actif = false;
+        const v = ZOOM.el;
+        if (v){ v.classList.remove('couvre', 'active'); nettoyer(v); }
+        ZOOM.i = -1; ZOOM.el = null;
+        if (acc){ acc.style.setProperty('--voile', '1'); acc.style.opacity = ''; }
+      }
+      return;
+    }
+    if (!geste.actif){
+      ay += vy * dt;
+      vy *= Math.pow(0.12, dt);
+      if (Math.abs(vy) < Math.abs(LIBRE)) vy += (LIBRE - vy) * Math.min(1, dt * 0.5);
+    }
+  }
+
+  function dessine(){
+    ctx.clearRect(0, 0, W, H);
+    const cx = W / 2, cy = H / 2;
+    const ca = Math.cos(ay),   sa = Math.sin(ay);
+    const ci = Math.cos(INCL), si = Math.sin(INCL);
+
+    const e = adouci(Math.max(0, Math.min(1, ZOOM.t)));
+    const plonge = e > 0.0005 && ZOOM.cible;
+    /* Progression géométrique : l'échelle est multipliée d'un facteur
+       constant à chaque instant. C'est ainsi qu'un zoom paraît régulier ;
+       une interpolation linéaire donne un départ brutal puis un palier. */
+    const ech = plonge ? Math.pow(ECHELLE, adouciZoom(Math.max(0, Math.min(1, ZOOM.t)))) : 1;
+    const voile = plonge ? Math.max(0, 1 - e * 2.2) : 1;          // nuage, équateur
+    const voileMots = plonge ? Math.max(0, 1 - e * 5) : 1;        // titres : ils
+    /* disparaissent presque aussitôt, sinon on traverse des lettres
+       géantes au lieu de plonger dans la planète. */
+
+    /* --- tout est projeté dans une seule liste, puis trié par
+           profondeur : le nuage, les billes des rubriques et leurs
+           titres s'entremêlent correctement --- */
+    const items = [];
+    /* Les marques suivent la taille de la sphère : a rayon double, des
+       points de taille fixe se perdent et l'objet paraît vide sur un
+       grand écran alors qu'il est dense sur un téléphone. */
+    const calibre = Math.max(0.9, Math.min(1.75, Rs / 170));
+
+    for (const p of pts){
+      const x1 =  p.x * ca + p.z * sa;
+      const z1 = -p.x * sa + p.z * ca;
+      items.push({ k: 'pt', z: p.y * si + z1 * ci,
+                   x: cx + x1 * Rs, y: cy + (p.y * ci - z1 * si) * Rs,
+                   retenu: p.retenu, g: p.g, e: p.e });
+    }
+
+    for (const c of anneaux){
+      const x1 =  c.x * ca + c.z * sa;
+      const z1 = -c.x * sa + c.z * ca;
+      items.push({ k: 'src', s: c, z: c.y * si + z1 * ci,
+                   x: cx + x1 * Rs, y: cy + (c.y * ci - z1 * si) * Rs });
+    }
+
+    /* Les billes des rubriques sont des points de l'équateur de la
+       même sphère : elles tournent avec elle, pas à côté. */
+    for (let i = 0; i < RUBRIQUES.length; i++){
+      const th = (i / RUBRIQUES.length) * 6.283185;
+      const px = Math.cos(th), pz = Math.sin(th);
+      const x1 =  px * ca + pz * sa;
+      const z1 = -px * sa + pz * ca;
+      items.push({ k: 'bille', i, z: z1 * ci,
+                   x: cx + x1 * Rs, y: cy - z1 * si * Rs });
+    }
+
+    items.sort((a, b) => a.z - b.z);
+
+    /* --- l'équateur, arc arrière --- */
+    if (voile > 0.01) traceEquateur(cx, cy, Rs, Math.abs(si) * Rs, false, voile);
+
+    ctx.save();
+    if (plonge){
+      ctx.translate(ZOOM.cible.x + (cx - ZOOM.cible.x) * e,
+                    ZOOM.cible.y + (cy - ZOOM.cible.y) * e);
+      ctx.scale(ech, ech);
+      ctx.translate(-ZOOM.cible.x, -ZOOM.cible.y);
+    }
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    boites = [];
+
+    for (const it of items){
+      const k = (it.z / Math.max(ci, 1e-3) + 1) / 2;     // 0 au fond, 1 devant
+      const t = Math.pow(k, 5);
+
+      if (it.k === 'pt'){
+        if (voile < 0.01) continue;
+        ctx.globalAlpha = Math.min(1,
+          ((it.retenu ? 0.3 : 0.16) + k * (it.retenu ? 0.7 : 0.34)) * voile * it.e);
+        ctx.fillStyle = it.retenu ? COUL.accent : COUL.gris;
+        ctx.beginPath();
+        ctx.arc(it.x, it.y, ((it.retenu ? 1.6 : 1.25) + k * 1.7) * it.g * calibre, 0, 6.283185);
+        ctx.fill();
+        continue;
+      }
+
+      if (it.k === 'src'){
+        if (voile < 0.01) continue;
+        /* Une source est une etoile : un point plein, dans une couleur
+           a part, avec un halo qui respire. Trois choses la separent
+           d'un article retenu — la teinte, la taille, le battement —
+           donc on ne confond pas trente huit bleus et douze oranges.
+           Chaque source a sa phase et sa periode propres : en phase,
+           les douze clignoteraient ensemble et on verrait une
+           guirlande au lieu d'un ciel. */
+        const bat = 0.5 + 0.5 * Math.sin(horloge * it.s.vit + it.s.ph);
+        const r2 = (1.8 + k * 1.9) * calibre;
+        const a0 = (0.34 + k * 0.60) * voile;
+        ctx.fillStyle = COUL.source;
+        ctx.shadowColor = COUL.source;
+        /* Deux passes : une lueur large et faible qui donne la zone de
+           halo, puis le point net par dessus. Une seule passe oblige a
+           choisir entre une lueur visible et un point qui bave ; avec
+           deux, on a les deux. */
+        ctx.shadowBlur = (8 + k * 15) * (0.55 + bat * 0.75) * calibre;
+        ctx.globalAlpha = Math.min(1, a0 * (0.38 + 0.38 * bat));
+        ctx.beginPath(); ctx.arc(it.x, it.y, r2 * 0.85, 0, 6.283185); ctx.fill();
+        ctx.shadowBlur = (3 + k * 5) * (0.5 + bat * 0.6) * calibre;
+        ctx.globalAlpha = Math.min(1, a0 * (0.66 + 0.34 * bat));
+        ctx.beginPath(); ctx.arc(it.x, it.y, r2, 0, 6.283185); ctx.fill();
+        ctx.shadowBlur = 0;
+        continue;
+      }
+
+      /* ---- une rubrique : sa bille, puis son titre juste au-dessus ---- */
+      const cible = ZOOM.i === it.i;
+      const survole = survol === it.i;
+      const rayon = 3 + Math.pow(k, 2) * 5.2;
+      if (cible){ ZOOM.cible = { x: it.x, y: it.y }; ZOOM.rayon = rayon; }
+
+      ctx.save();
+      if (cible && plonge){
+        /* La bille visée reste de sa couleur : c'est l'effacement
+           progressif de toute la scène qui laisse apparaître la page
+           derrière elle. */
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = COUL.accent;
+        ctx.beginPath(); ctx.arc(it.x, it.y, rayon, 0, 6.283185); ctx.fill();
+      } else {
+        ctx.globalAlpha = (0.25 + t * 0.75) * voile;
+        ctx.fillStyle = COUL.papier;
+        ctx.beginPath(); ctx.arc(it.x, it.y, rayon + 2.4, 0, 6.283185); ctx.fill();
+        ctx.fillStyle = melange(COUL.rvbGris, COUL.rvbAccent, Math.max(t, 0.5));
+        ctx.beginPath(); ctx.arc(it.x, it.y, rayon, 0, 6.283185); ctx.fill();
+      }
+      ctx.restore();
+
+      if (voileMots > 0.01){
+        const corps = base * (0.58 + Math.pow(k, 4) * 1.0);
+        ctx.font = '700 ' + corps + 'px Archivo, "Archivo", system-ui, sans-serif';
+        if (approcheOK) ctx.letterSpacing = (corps * (0.14 - Math.pow(k, 4) * 0.155)).toFixed(2) + 'px';
+        const l = ctx.measureText(RUBRIQUES[it.i].texte).width;
+        const demi = l / 2 + 5;
+        const mx = Math.max(demi, Math.min(W - demi, it.x));
+        const my = it.y - rayon - corps * 0.95;
+
+        ctx.save();
+        ctx.globalAlpha = (0.18 + t * 0.82) * voileMots;
+        ctx.fillStyle = melange(COUL.rvbGris, survole ? COUL.rvbAccent : COUL.rvbEncre,
+                                survole ? Math.max(t, 0.65) : t);
+        ctx.shadowColor = COUL.papier;
+        ctx.shadowBlur = 10 + k * 10;
+        ctx.fillText(RUBRIQUES[it.i].texte, mx, my);
+        ctx.fillText(RUBRIQUES[it.i].texte, mx, my);
+        ctx.restore();
+        if (approcheOK) ctx.letterSpacing = '0px';
+
+        boites.push({ i: it.i, devant: it.z > -0.25 * ci,
+          x0: Math.min(mx - demi, it.x - rayon - 8),
+          x1: Math.max(mx + demi, it.x + rayon + 8),
+          y0: my - corps * 0.9, y1: it.y + rayon + 8 });
+      }
+    }
+
+    /* --- l'équateur, arc avant, par-dessus la sphère --- */
+    if (voile > 0.01) traceEquateur(cx, cy, Rs, Math.abs(si) * Rs, true, voile);
+
+    ctx.restore();
+
+    /* --- la poussière du plongeon : des grains qui filent vers
+           l'extérieur, pour donner de la matière et du relief --- */
+    if (plonge){
+      const px = ZOOM.cible.x + (cx - ZOOM.cible.x) * e;
+      const py = ZOOM.cible.y + (cy - ZOOM.cible.y) * e;
+      piloterVue(px, py);
+    }
+    if (plonge && e > 0.02){
+      const px = ZOOM.cible.x + (cx - ZOOM.cible.x) * e;
+      const py = ZOOM.cible.y + (cy - ZOOM.cible.y) * e;
+      const etendue = Math.max(W, H);
+      ctx.strokeStyle = COUL.papier;
+      ctx.lineCap = 'round';
+      for (const g of POUSSIERE){
+        const d = g.r * etendue * e * e * 1.5 * g.t;
+        const co = Math.cos(g.a), si2 = Math.sin(g.a);
+        const x = px + co * d, y = py + si2 * d * 0.9;
+        if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue;
+        const q = 0.74;                       // longueur du filé, vers l'intérieur
+        ctx.globalAlpha = 0.55 * Math.sin(Math.PI * Math.min(1, e * 1.1)) * g.t;
+        ctx.lineWidth = 0.7 + e * 2.6 * g.t;
+        ctx.beginPath();
+        ctx.moveTo(px + co * d * q, py + si2 * d * q * 0.9);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* L'équateur de la sphère : c'est l'orbite que suivent les billes.
+     Tracé en segments pour qu'il s'éteigne vers le fond. */
+  function traceEquateur(cx, cy, rx, ry, avant, voile){
+    const N = 48;
+    ctx.save();
+    ctx.strokeStyle = COUL.gris;
+    for (let i = 0; i < N; i++){
+      const a0 = (avant ? 0 : Math.PI) + (i / N) * Math.PI;
+      const a1 = (avant ? 0 : Math.PI) + ((i + 1) / N) * Math.PI;
+      const k = (Math.sin((a0 + a1) / 2) * (avant ? 1 : -1) + 1) / 2;
+      ctx.globalAlpha = (0.05 + k * (avant ? 0.26 : 0.1)) * voile;
+      ctx.lineWidth = 0.6 + k * 0.7;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, a0, a1);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  let raf = 0, tPrec = 0;
+  function boucle(t){
+    const dt = Math.min((t - tPrec) / 1000, 0.05);
+    tPrec = t; pas(dt); dessine();
+    raf = requestAnimationFrame(boucle);
+  }
+  function demarrer(){ if (raf || reduit) return; tPrec = performance.now(); raf = requestAnimationFrame(boucle); }
+  function arreter(){ if (raf) cancelAnimationFrame(raf); raf = 0; }
+
+  function reveiller(){
+    if (!scene.offsetParent){ arreter(); return; }       // accueil masqué
+    taille(); semer();
+    /* On revient d'une rubrique : on ressort de sa planète. */
+    if (!reduit && ZOOM.i >= 0 && ZOOM.t >= 1){
+      ZOOM.actif = true; ZOOM.sens = -1;
+      const v = vueDe(ZOOM.i);
+      ZOOM.el = v;
+      /* La rubrique quittée sort du flux et rétrécit dans la planète. */
+      if (v) v.classList.add('couvre', 'anime');
+    }
+    dessine(); demarrer();
+  }
+
+  taille(); semer(); dessine(); demarrer();
+  /* Le rayon est borné par la largeur du mot le plus long : tant que la
+     police de repli est en place, cette largeur est fausse. On remesure
+     dès qu'Archivo est réellement disponible. */
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(() => { taille(); dessine(); });
+  }
+
+  document.addEventListener('vue', reveiller);
+  document.addEventListener('theme', () => { relireCouleurs(); dessine(); });
+
+  let minuteur;
+  window.addEventListener('resize', () => {
+    clearTimeout(minuteur);
+    minuteur = setTimeout(() => { taille(); dessine(); }, 150);
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) arreter(); else reveiller();
+  });
+
+  /* Les compteurs en texte, et le nombre de points, viennent de veille.json
+     quand la page est servie en http. Sinon on garde ceux du HTML. */
+  fetch('veille.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('absent')))
+    .then(j => {
+      if (typeof j.lus === 'number') data.lus = j.lus;
+      if (typeof j.retenus === 'number') data.retenus = j.retenus;
+      if (typeof j.sources === 'number') data.sources = j.sources;
+      document.querySelectorAll('[data-cible]').forEach(el => {
+        const v = j[el.dataset.cible];
+        if (typeof v === 'number') el.textContent = v;
+      });
+      if (j.genere_le){
+        const d = new Date(j.genere_le);
+        document.querySelectorAll('.flux-note time').forEach(t => {
+          if (isNaN(d)) return;
+          t.dateTime = j.genere_le;
+          t.textContent = d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})
+            + ' à ' + d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+        });
+      }
+      semer();
+    })
+    .catch(() => {});
+})();
+
+</script>
 </body>
 </html>
