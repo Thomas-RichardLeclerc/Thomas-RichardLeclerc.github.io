@@ -620,8 +620,20 @@ p:last-child{ margin-bottom: 0; }
 /* ============================================================
    CONTACT
    ============================================================ */
-.contact{ font-family: var(--mono); font-size:.875rem; line-height:2; margin:0; display:grid; gap:.1rem; }
-.contact .cle{ color: var(--gris); display:inline-block; min-width:5.5rem; }
+/* Sur un petit ecran, l'adresse ne tient pas a cote de son intitule : elle
+   passait seule a la ligne et cassait l'alignement des trois lignes. On
+   empile donc intitule puis valeur, pareil pour les trois, et on revient
+   a deux colonnes alignees des qu'il y a la place. */
+.contact{ font-family: var(--mono); font-size:.875rem; line-height:1.75; margin:0;
+          display:grid; gap:.95rem; }
+.contact > span{ display:grid; gap:.1rem; }
+.contact .cle{ color: var(--gris); }
+.contact a{ overflow-wrap: anywhere; }
+@media (min-width: 34rem){
+  .contact{ gap:.4rem; line-height:2; }
+  .contact > span{ grid-template-columns: 5.5rem minmax(0, 1fr);
+                   align-items: baseline; gap: 0 .75rem; }
+}
 
 /* ============================================================
    IMPRESSION
@@ -754,7 +766,7 @@ p:last-child{ margin-bottom: 0; }
         comment un système tient debout dans son ensemble plutôt que morceau par
         morceau.</dd></div>
       <div><dt>situation actuelle</dt>
-        <dd>Maître d’internat en lycée, en CDI. Bac+3 commerce et bac+3
+        <dd>Maître d’internat en lycée, en CDI. Licence commerce et Bachelor
         communication / webmarketing.</dd></div>
       <div><dt>en attendant</dt>
         <dd>J’apprends en construisant : chaque sujet se termine par un projet,
@@ -944,7 +956,7 @@ p:last-child{ margin-bottom: 0; }
       <h3>Ce que j’apporte en plus du technique</h3>
       <p>
         <b>Sept ans en entreprise</b>, et toutes mes années d’études faites en
-        alternance, du BTS au bac+3. Je connais le rythme école&nbsp;/&nbsp;entreprise
+        alternance, du BTS à la Licence et au Bachelor. Je connais le rythme école&nbsp;/&nbsp;entreprise
         et l’autonomie qu’il demande. J’ai l’habitude des règles de gestion, des
         chiffres qu’il faut savoir justifier, et des interlocuteurs qui ne sont pas
         techniques. Le détail du parcours est dans mon
@@ -1653,9 +1665,15 @@ p:last-child{ margin-bottom: 0; }
         ctx.globalAlpha = (0.18 + t * 0.82) * voileMots;
         ctx.fillStyle = melange(COUL.rvbGris, survole ? COUL.rvbAccent : COUL.rvbEncre,
                                 survole ? Math.max(t, 0.65) : t);
-        ctx.shadowColor = COUL.papier;
-        ctx.shadowBlur = 10 + k * 10;
-        ctx.fillText(RUBRIQUES[it.i].texte, mx, my);
+        /* Un contour plein, pas une ombre floue : le flou d'ombre d'un canevas
+           ne suit pas l'échelle de l'écran, il bavait sur les écrans à forte
+           densité. Un trait de la couleur du fond dégage le mot des billes
+           et rend exactement pareil partout. */
+        ctx.lineWidth = Math.max(2, corps * 0.16);
+        ctx.lineJoin = 'round';
+        ctx.miterLimit = 2;
+        ctx.strokeStyle = COUL.papier;
+        ctx.strokeText(RUBRIQUES[it.i].texte, mx, my);
         ctx.fillText(RUBRIQUES[it.i].texte, mx, my);
         ctx.restore();
         if (approcheOK) ctx.letterSpacing = '0px';
