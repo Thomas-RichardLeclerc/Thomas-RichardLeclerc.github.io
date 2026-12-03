@@ -60,6 +60,10 @@ document.documentElement.classList.add('js');
    Sombre  : encre 15,4:1 · gris 6,4:1 · bleu 6,2:1   sur #141417
    ============================================================ */
 :root{
+  /* Déclaré en CSS et pas seulement en meta : c'est ce qui empêche les
+     navigateurs de repeindre la page en sombre tout seuls, ce qu'ils ne
+     font jamais sur un canevas, d'où des couleurs qui ne concordent plus. */
+  color-scheme: light dark;
   --papier:  #F2F0EB;
   --bloc:    #E8E5DD;
   --encre:   #16161A;
@@ -1644,9 +1648,11 @@ p:last-child{ margin-bottom: 0; }
         ctx.fillStyle = COUL.accent;
         ctx.beginPath(); ctx.arc(it.x, it.y, rayon, 0, 6.283185); ctx.fill();
       } else {
+        /* Pas de disque de la couleur du fond derrière la bille : il ne se
+           voit que s'il tombe juste, et il se voyait mal dès que le canevas
+           et la page n'étaient plus sur le même thème. La bille porte sa
+           propre couleur, elle se suffit. */
         ctx.globalAlpha = (0.25 + t * 0.75) * voile;
-        ctx.fillStyle = COUL.papier;
-        ctx.beginPath(); ctx.arc(it.x, it.y, rayon + 2.4, 0, 6.283185); ctx.fill();
         ctx.fillStyle = melange(COUL.rvbGris, COUL.rvbAccent, Math.max(t, 0.5));
         ctx.beginPath(); ctx.arc(it.x, it.y, rayon, 0, 6.283185); ctx.fill();
       }
@@ -1665,15 +1671,10 @@ p:last-child{ margin-bottom: 0; }
         ctx.globalAlpha = (0.18 + t * 0.82) * voileMots;
         ctx.fillStyle = melange(COUL.rvbGris, survole ? COUL.rvbAccent : COUL.rvbEncre,
                                 survole ? Math.max(t, 0.65) : t);
-        /* Un contour plein, pas une ombre floue : le flou d'ombre d'un canevas
-           ne suit pas l'échelle de l'écran, il bavait sur les écrans à forte
-           densité. Un trait de la couleur du fond dégage le mot des billes
-           et rend exactement pareil partout. */
-        ctx.lineWidth = Math.max(2, corps * 0.16);
-        ctx.lineJoin = 'round';
-        ctx.miterLimit = 2;
-        ctx.strokeStyle = COUL.papier;
-        ctx.strokeText(RUBRIQUES[it.i].texte, mx, my);
+        /* Ni contour ni halo : le mot est peint tel quel. Tout fond ajouté
+           derrière les lettres dépend d'une couleur lue dans la page, et
+           cette lecture peut se retrouver décalée du thème réellement
+           affiché, notamment dans les navigateurs intégrés aux applis. */
         ctx.fillText(RUBRIQUES[it.i].texte, mx, my);
         ctx.restore();
         if (approcheOK) ctx.letterSpacing = '0px';
@@ -1772,6 +1773,17 @@ p:last-child{ margin-bottom: 0; }
 
   document.addEventListener('vue', reveiller);
   document.addEventListener('theme', () => { relireCouleurs(); dessine(); });
+  /* Le thème peut aussi changer sans passer par le bouton : réglage du
+     système modifié en cours de route, ou navigateur qui n'annonce son
+     mode sombre qu'après le premier affichage. On réécoute donc la
+     préférence système, et on revérifie une fois la page bien installée. */
+  const prefSombre = window.matchMedia('(prefers-color-scheme: dark)');
+  const suivre = () => { relireCouleurs(); dessine(); };
+  if (prefSombre.addEventListener) prefSombre.addEventListener('change', suivre);
+  else if (prefSombre.addListener) prefSombre.addListener(suivre);
+  window.addEventListener('pageshow', suivre);
+  setTimeout(suivre, 400);
+  setTimeout(suivre, 1500);
 
   let minuteur;
   window.addEventListener('resize', () => {
