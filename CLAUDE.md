@@ -11,9 +11,8 @@ Site personnel publié sur GitHub Pages à l'adresse thomas-richardleclerc.githu
 
 ## Workflow Git
 
-- Jamais de commit direct sur `main`.
-- Une issue, puis une branche, puis une pull request qui ferme l'issue avec `Closes #n`.
-- Après le merge : supprimer la branche sur le serveur, en local, puis `git fetch --prune`.
+- Ce dépôt est une vitrine, pas un projet : les corrections de contenu partent directement sur `main`.
+- Pour un travail de fond, le cycle complet reste la règle : issue, branche, pull request qui ferme l'issue avec `Closes #n`, puis suppression de la branche.
 
 ## Publication
 
