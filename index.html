@@ -1538,6 +1538,22 @@ p:last-child{ margin-bottom: 0; }
     /* disparaissent presque aussitôt, sinon on traverse des lettres
        géantes au lieu de plonger dans la planète. */
 
+    /* --- le fond de la scène ---
+       Le dessin doit contraster avec ce qui est peint derrière lui, et
+       il ne peut pas le savoir : certains navigateurs assombrissent la
+       page d'autorité sans toucher au canevas, et l'encre se retrouve
+       noire sur noir. On peint donc soi-même le fond, en dégradé pour
+       qu'il n'ait pas de bord visible. Quand la page a bien la couleur
+       annoncée, ce fond est exactement la couleur de la page : on ne le
+       voit pas. Quand elle ne l'a pas, il garantit la lisibilité. */
+    if (voile > 0.01 && COUL.rvbPapier){
+      ctx.save();
+      ctx.globalAlpha = voile;
+      ctx.fillStyle = COUL.papier;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
     /* --- tout est projeté dans une seule liste, puis trié par
            profondeur : le nuage, les billes des rubriques et leurs
            titres s'entremêlent correctement --- */
